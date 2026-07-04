@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منيو كافيه ومطعم فريندز الرقمي الفاخر</title>
+  
+  <!-- SEO Optimization -->
+  <meta name="description" content="تصفح منيو فريندز كافيه ومطعم في تكريت. اطلب البركر، الشاورما، الأطباق الغربية، البيتزا، المقبلات، الحلويات، والمشروبات الباردة والساخنة مباشرة عبر الواتساب.">
+  <meta name="keywords" content="فريندز كافيه, مطعم فريندز تكريت, منيو فريندز, توصيل في تكريت, بركر فريندز, شاورما فريندز">
+  <meta name="author" content="Friends Cafe & Restaurant">
+  <meta name="theme-color" content="#f0142f">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@300;400;500;700;800&family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- 🎬 Splash / Entrance Loading Screen -->
+  <div id="splash-screen">
+    <div class="splash-logo-container">
+      <div class="splash-glow"></div>
+      <div class="splash-ring"></div>
+      <img src="logo.jpg" alt="Friends Cafe Logo" class="splash-logo">
+    </div>
+    <div class="splash-brand">
+      <h1 class="splash-title">فريندز كافيه</h1>
+      <div class="splash-subtitle">Friends Rest. & Cafe</div>
+    </div>
+    <div class="splash-loader">
+      <div class="spinner"></div>
+      <p class="loader-text">جاري تحميل المنيو الفاخر...</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- ---------- Logo & Header ---------- -->
+    <header>
+      <button id="adminBtn" class="admin-trigger-btn" title="لوحة تحكم الإدارة">⚙️</button>
+      <div class="header-logo-container">
+        <div class="header-logo-ring"></div>
+        <img src="logo.jpg" alt="Friends Cafe Logo" class="header-logo">
+      </div>
+      <div class="brand-ar">فريندز كافيه & مطعم</div>
+      <div class="brand-en">Friends Cafe & Restaurant</div>
+      <div class="brand-sub">تكريت · من هنا تبدأ أجمل الذكريات والمذاق الفريد للأطباق الغربية، الشاورما، الكريب، والوافل الفاخر</div>
+      
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        مفتوح الآن - بانتظار خدمتكم
+      </div>
+    </header>
+
+    <!-- ---------- Interactive Search ---------- -->
+    <div class="search-container">
+      <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن بركر، كريب، موهيتو، شاورما، بيتزا...">
+      <svg class="search-icon" viewBox="0 0 24 24">
+        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+      </svg>
+    </div>
+
+    <!-- ---------- Category Filter Tabs ---------- -->
+    <div class="tabs-nav" id="categoriesNav">
+      <button class="tab-btn active" data-category="all">⭐ الكل</button>
+      <button class="tab-btn" data-category="burgers-meals">🍔 البركر والوجبات</button>
+      <button class="tab-btn" data-category="sandwiches-dishes">🥪 الساندويشات والأطباق</button>
+      <button class="tab-btn" data-category="shawarma-rizo">🌯 الشاورما والريزو والكنتاكي</button>
+      <button class="tab-btn" data-category="pizza">🍕 البيتزا والصاج الإيطالي</button>
+      <button class="tab-btn" data-category="appetizers-salads">🍟 المقبلات والصلصات</button>
+      <button class="tab-btn" data-category="mojitos-smoothies">🍹 المشروبات والموهيتو</button>
+      <button class="tab-btn" data-category="waffles-crepes-cakes">🧇 الحلويات والوافل والكريب</button>
+    </div>
+
+    <div class="divider">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <!-- ---------- Main Menu Content ---------- -->
+    <main id="menu-container">
+      <!-- Generated dynamically in JavaScript -->
+    </main>
+
+    <!-- ---------- Footer ---------- -->
+    <footer class="footer-info">
+      <div class="footer-title">فريندز كافيه & مطعم</div>
+      <div class="footer-line">تكريت · شارع الزهور · قرب المجمع الطبي</div>
+      <div class="footer-line">خدمة التوصيل السريع متوفرة لكافة مناطق تكريت</div>
+      <a href="tel:07701234567" class="footer-phone" id="footerPhoneDisplay">0770 123 4567</a>
+    </footer>
+    
+    <div class="copyright">
+      &copy; 2026 فريندز كافيه. جميع الحقوق محفوظة. منيو رقمي ذكي وسريع.
+    </div>
+  </div>
+
+  <!-- ---------- Floating Cart Bar ---------- -->
+  <div id="cart-bar">
+    <div class="container cart-bar-content">
+      <div class="cart-bar-info">
+        <div class="cart-bar-icon-box" id="cartBarIcon">
+          <svg viewBox="0 0 24 24">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </div>
+        <div class="cart-total-info">
+          <span class="cart-total-label">الحساب الإجمالي</span>
+          <span class="cart-total-val" id="cartTotalVal">0 د.ع</span>
+        </div>
+      </div>
+      <div class="cart-bar-actions">
+        <button class="btn-clear-cart" id="clearCartBtn">مسح</button>
+        <button class="btn-view-order" id="viewOrderBtn">مراجعة وتأكيد الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- Cart Modal Dialogue ---------- -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">🛍️ مراجعة وتأكيد طلبك</h3>
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Cart Items List -->
+        <h4 style="font-size: 13px; color: var(--accent-red-hover); margin-bottom: 10px; font-weight: 700;">سلتك الحالية:</h4>
+        <div class="modal-items-list" id="modalItemsList">
+          <!-- Generated dynamically -->
+        </div>
+ 
+        <!-- Order Type Selection -->
+        <h4 style="font-size: 13px; color: var(--accent-red-hover); margin-bottom: 10px; font-weight: 700;">نوع الطلب:</h4>
+        <div class="order-type-tabs">
+          <button class="type-tab-btn" data-type="dine-in">
+            <i>🪑</i>
+            داخل الصالة
+          </button>
+          <button class="type-tab-btn" data-type="takeaway">
+            <i>🛍️</i>
+            سفري استلام
+          </button>
+          <button class="type-tab-btn active" data-type="delivery">
+            <i>🏍️</i>
+            توصيل خارجي
+          </button>
+        </div>
+ 
+        <!-- Checkout Form -->
+        <div class="checkout-form" id="checkoutForm">
+          <div class="form-group">
+            <label for="custName">الاسم الكريم <span style="color: var(--accent-red)">*</span></label>
+            <input type="text" id="custName" placeholder="الرجاء إدخال اسمك الكامل" required>
+          </div>
+ 
+          <div class="form-group" id="phoneGroup">
+            <label for="custPhone">رقم الموبايل <span style="color: var(--accent-red)">*</span></label>
+            <input type="tel" id="custPhone" placeholder="077XXXXXXXX" dir="ltr">
+          </div>
+ 
+          <div class="form-group" id="addressGroup">
+            <label for="custAddress">العنوان بالتفصيل <span style="color: var(--accent-red)">*</span></label>
+            <input type="text" id="custAddress" placeholder="المنطقة، الشارع، المعالم القريبة">
+          </div>
+ 
+          <div class="form-group" id="tableGroup" style="display: none;">
+            <label for="custTable">رقم الطاولة <span style="color: var(--accent-red)">*</span></label>
+            <input type="number" id="custTable" placeholder="رقم طاولتك في المطعم">
+          </div>
+ 
+          <div class="form-group">
+            <label for="custNotes">ملاحظات خاصة (اختياري)</label>
+            <textarea id="custNotes" rows="2" placeholder="مثال: بدون طماطم، صلصة إضافية، الخ..."></textarea>
+          </div>
+        </div>
+ 
+        <!-- Receipt Box -->
+        <div class="summary-receipt">
+          <div class="receipt-row">
+            <span>مجموع المأكولات:</span>
+            <span id="receiptSubtotal">0 د.ع</span>
+          </div>
+          <div class="receipt-row" id="receiptDeliveryRow">
+            <span>خدمة التوصيل لتكريت:</span>
+            <span id="receiptDelivery">2,000 د.ع</span>
+          </div>
+          <div class="receipt-row total">
+            <span>المجموع النهائي:</span>
+            <span class="total-val" id="receiptTotal">0 د.ع</span>
+          </div>
+        </div>
+ 
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="cancelBtn">تعديل</button>
+        <button class="btn-checkout" id="submitOrderBtn">
+          <span>تأكيد وإرسال عبر واتساب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- Admin Login Modal ---------- -->
+  <div class="modal-overlay" id="adminLoginModal">
+    <div class="modal-content" style="max-width: 360px;">
+      <div class="modal-header">
+        <h3 class="modal-title">🔐 دخول الإدارة</h3>
+        <button class="modal-close" id="closeLoginModalBtn">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center;">
+        <p style="font-size: 13px; color: var(--cream-dim); margin-bottom: 15px;">الرجاء إدخال الرمز السري للدخول إلى لوحة التحكم</p>
+        <div class="form-group">
+          <input type="password" id="adminPinInput" placeholder="أدخل الرمز السري PIN" style="text-align: center; font-size: 18px; letter-spacing: 4px;" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="cancelLoginBtn">إلغاء</button>
+        <button class="btn-checkout" id="submitLoginBtn" style="background: var(--accent-red); box-shadow: 0 4px 12px var(--neon-glow);">دخول</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- Admin Dashboard Modal ---------- -->
+  <div class="modal-overlay" id="adminDashboardModal">
+    <div class="modal-content" style="max-width: 600px; max-height: 90vh;">
+      <div class="modal-header">
+        <h3 class="modal-title">⚙️ لوحة تحكم الإدارة</h3>
+        <button class="modal-close" id="closeDashboardModalBtn">&times;</button>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 15px;">
+        
+        <!-- Tab Selectors for Dashboard -->
+        <div class="admin-dashboard-tabs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(0,0,0,0.3); padding: 4px; border-radius: 10px; flex-shrink: 0;">
+          <button class="admin-tab-btn active" id="tabSettingsBtn">⚙️ إعدادات المطعم</button>
+          <button class="admin-tab-btn" id="tabMealsBtn">🍔 إدارة الوجبات</button>
+        </div>
+
+        <!-- Section 1: General Settings -->
+        <div id="adminSettingsSection" class="admin-section-content active" style="display: flex; flex-direction: column; gap: 12px;">
+          <h4 style="color: var(--accent-red-hover); font-size: 14px; margin-bottom: 4px; font-weight:700;">تعديل البيانات الأساسية للمطعم:</h4>
+          
+          <div class="form-group">
+            <label for="adminPhone">رقم الواتساب لاستقبل الطلبات (صيغة دولية كاملة بدون أصفار، مثال: 9647701234567)</label>
+            <input type="text" id="adminPhone" placeholder="96477XXXXXXXX" dir="ltr" style="text-align: left;">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adminDeliveryFee">سعر خدمة التوصيل (د.ع)</label>
+              <input type="number" id="adminDeliveryFee" placeholder="2000">
+            </div>
+            <div class="form-group">
+              <label for="adminNewPin">رمز الدخول السري الجديد (PIN)</label>
+              <input type="password" id="adminNewPin" placeholder="الرمز الجديد">
+            </div>
+          </div>
+          
+          <button class="btn-checkout" id="saveSettingsBtn" style="background: var(--accent-red); box-shadow: 0 4px 12px var(--neon-glow); width: 100%; margin-top: 10px;">حفظ الإعدادات الأساسية</button>
+        </div>
+
+        <!-- Section 2: Meals Management -->
+        <div id="adminMealsSection" class="admin-section-content" style="display: none; flex-direction: column; gap: 15px;">
+          
+          <!-- Add / Edit Meal Form -->
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 12px; border-radius: 12px; flex-shrink: 0;">
+            <h4 id="mealFormTitle" style="color: var(--accent-red-hover); font-size: 13px; margin-bottom: 8px; font-weight:700;">إضافة وجبة جديدة:</h4>
+            <input type="hidden" id="adminMealId">
+            
+            <div class="form-row" style="margin-bottom: 6px;">
+              <div class="form-group" style="margin-bottom: 6px;">
+                <label for="adminMealName">اسم الوجبة</label>
+                <input type="text" id="adminMealName" placeholder="مثال: بركر لحم دبل بالجبن">
+              </div>
+              <div class="form-group" style="margin-bottom: 6px;">
+                <label for="adminMealPrice">السعر (د.ع)</label>
+                <input type="number" id="adminMealPrice" placeholder="5000">
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-bottom: 6px;">
+              <div class="form-group" style="margin-bottom: 6px;">
+                <label for="adminMealCategory">القسم الرئيسي</label>
+                <select id="adminMealCategory" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 10px; color: var(--cream); font-family: 'Tajawal'; font-size: 13px; text-align: right;">
+                  <option value="burgers-meals">🍔 البركر والوجبات</option>
+                  <option value="sandwiches-dishes">🥪 الساندويشات والأطباق</option>
+                  <option value="shawarma-rizo">🌯 الشاورما والريزو والكنتاكي</option>
+                  <option value="pizza">🍕 البيتزا والصاج الإيطالي</option>
+                  <option value="appetizers-salads">🍟 المقبلات والصلصات</option>
+                  <option value="mojitos-smoothies">🍹 المشروبات والموهيتو</option>
+                  <option value="waffles-crepes-cakes">🧇 الحلويات والوافل والكريب</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom: 6px;">
+                <label for="adminMealSubcategory">القسم الفرعي (اختياري)</label>
+                <input type="text" id="adminMealSubcategory" placeholder="مثال: البركر الفاخر">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 8px;">
+              <label for="adminMealDesc">الوصف والمكونات بالتفصيل</label>
+              <input type="text" id="adminMealDesc" placeholder="مثال: قطعتين لحم، دبل جبن، خس، مخلل، صوص">
+            </div>
+
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-cancel" id="clearMealFormBtn" style="display: none; padding: 8px 16px; font-size: 12px;">إلغاء التعديل</button>
+              <button class="btn-checkout" id="saveMealBtn" style="background: var(--accent-red); box-shadow: 0 4px 12px var(--neon-glow); flex-grow: 1; padding: 8px 0; font-size: 12px;">إضافة للمنيو</button>
+            </div>
+          </div>
+
+          <!-- Existing Meals List with live search -->
+          <div style="display: flex; flex-direction: column; flex-grow: 1; min-height: 0;">
+            <h4 style="color: var(--accent-red-hover); font-size: 13px; margin-bottom: 6px; font-weight:700;">الوجبات الحالية بالمنيو:</h4>
+            <div class="form-group" style="margin-bottom: 8px;">
+              <input type="text" id="adminSearchMealInput" placeholder="بحث سريع في الوجبات لتعديلها..." style="padding: 8px 12px; font-size: 12px;">
+            </div>
+            <div class="admin-meals-scroll-list" id="adminMealsScrollList" style="max-height: 180px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.03); border-radius: 8px; padding: 6px; background: rgba(0,0,0,0.2);">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- Toast Notification Container ---------- -->
+  <div id="toast" class="toast-msg">
+    <span id="toastIcon">🛒</span>
+    <span id="toastText">تم إضافة المنتج بنجاح</span>
+  </div>
+
+  <!-- JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
