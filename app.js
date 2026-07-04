@@ -1548,44 +1548,52 @@ function submitOrder() {
   Object.keys(cart).forEach(name => {
     const item = cart[name];
     subtotal += item.price * item.qty;
-    itemsMessage += `• *${name}* × ${item.qty} -> _${formatPrice(item.price * item.qty)} د.ع_\n`;
+    itemsMessage += `[ ${item.qty} ] × *${name}* (${formatPrice(item.price * item.qty)} د.ع)\n`;
   });
 
-  let totalText = `${formatPrice(subtotal)} د.ع`;
   let grandTotal = subtotal;
   let orderTypeAr = "";
 
   if (orderType === "delivery") {
     orderTypeAr = "🛵 توصيل خارجي";
     grandTotal += deliveryFee;
-    totalText += ` (+ توصيل ${formatPrice(deliveryFee)} د.ع) = *${formatPrice(grandTotal)} د.ع*`;
   } else if (orderType === "takeaway") {
     orderTypeAr = "🛍️ سفري (استلام من المطعم)";
-    totalText = `*${formatPrice(grandTotal)} د.ع*`;
   } else {
     orderTypeAr = "🪑 داخل الصالة";
-    totalText = `*${formatPrice(grandTotal)} د.ع*`;
   }
 
-  let waMessage = `*طلب جديد من منيو فريندز الرقمي* 🛒\n`;
-  waMessage += `------------------------------------\n`;
+  // Generate unique Order reference
+  const orderId = "FR-" + Math.floor(1000 + Math.random() * 9000);
+
+  // Format WhatsApp message cleanly
+  let waMessage = `*🔴 طلب جديد - مطعم فريندز 🔴*\n`;
+  waMessage += `رقم الطلب: #${orderId}\n`;
+  waMessage += `━━━━━━━━━━━━━━━━━━\n`;
+  waMessage += `ℹ️ *معلومات الزبون والطلب:*\n`;
   waMessage += `👤 *الاسم:* ${name}\n`;
   if (orderType === "dine-in") {
     waMessage += `🪑 *رقم الطاولة:* ${table}\n`;
   } else {
-    waMessage += `📞 *رقم الموبايل:* ${phone}\n`;
+    waMessage += `📞 *الموبايل:* ${phone}\n`;
     if (orderType === "delivery") {
       waMessage += `📍 *العنوان:* ${address}\n`;
     }
   }
   waMessage += `⚡ *نوع الطلب:* ${orderTypeAr}\n`;
+  waMessage += `━━━━━━━━━━━━━━━━━━\n`;
+  waMessage += `🍳 *الوجبات المطلوبة للمطبخ:*\n${itemsMessage}`;
   if (notes) {
-    waMessage += `📝 *ملاحظات:* ${notes}\n`;
+    waMessage += `📝 *ملاحظة خاصة:* ${notes}\n`;
   }
-  waMessage += `------------------------------------\n`;
-  waMessage += `📋 *الطلبات:*\n${itemsMessage}`;
-  waMessage += `------------------------------------\n`;
-  waMessage += `💰 *الحساب الإجمالي:* ${totalText}\n\n`;
+  waMessage += `━━━━━━━━━━━━━━━━━━\n`;
+  waMessage += `💵 *تفاصيل الحساب:*\n`;
+  waMessage += `• مجموع الوجبات: ${formatPrice(subtotal)} د.ع\n`;
+  if (orderType === "delivery") {
+    waMessage += `• أجور التوصيل: ${formatPrice(deliveryFee)} د.ع\n`;
+  }
+  waMessage += `• *المجموع النهائي: ${formatPrice(grandTotal)} د.ع*\n`;
+  waMessage += `━━━━━━━━━━━━━━━━━━\n`;
   waMessage += `شكراً لاختياركم كافيه ومطعم فريندز 🌸`;
 
   const waUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(waMessage)}`;
